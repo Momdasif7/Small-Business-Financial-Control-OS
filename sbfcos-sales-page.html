@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Small Business Financial Control OS — The Complete Excel Finance System | Templix</title>
+<meta name="description" content="Stop flying blind with your business finances. The complete Excel system for small businesses — income, expenses, invoicing, cash flow, P&L and tax estimates in one workbook.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --dark:#0E0E14; --navy:#1A1825; --gold:#C9A84C; --gold2:#F0D080;
+    --violet:#7C3AED; --sky:#0284C7; --emerald:#059669; --amber:#EA580C;
+    --gray:#F5F6FA; --text:#1A1A2E; --muted:#6B7280;
+  }
+  body { font-family:'Inter',sans-serif; color:var(--text); background:#fff; line-height:1.6; }
+
+  .ds-badge-top { background:#1A1825; text-align:center; padding:10px 20px; font-size:12px; color:#9CA3AF; letter-spacing:.05em; }
+  .ds-badge-top a { color:var(--gold); text-decoration:none; }
+
+  nav { background:var(--dark); padding:16px 24px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; box-shadow:0 2px 20px rgba(0,0,0,.4); }
+  .logo { display:flex; align-items:center; gap:12px; text-decoration:none; }
+  .logo-icon { width:36px; height:36px; }
+  .logo-text { font-size:20px; font-weight:800; color:#fff; letter-spacing:-.03em; }
+  .logo-text span { color:var(--gold); }
+  .nav-cta { background:var(--gold); color:var(--dark); font-weight:700; font-size:13px; padding:10px 22px; border-radius:100px; text-decoration:none; transition:all .2s; white-space:nowrap; }
+  .nav-cta:hover { background:var(--gold2); transform:translateY(-1px); }
+
+  .hero { background:linear-gradient(135deg,var(--dark) 0%,#1E1B2E 50%,#12101F 100%); padding:80px 24px 90px; text-align:center; }
+  .hero-badge { display:inline-block; background:rgba(201,168,76,.12); border:1px solid rgba(201,168,76,.3); color:var(--gold); font-size:12px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; padding:6px 18px; border-radius:100px; margin-bottom:28px; }
+  .hero h1 { font-size:clamp(32px,5vw,60px); font-weight:900; color:#fff; line-height:1.1; letter-spacing:-.03em; max-width:820px; margin:0 auto 24px; }
+  .hero h1 span { color:var(--gold); }
+  .hero-sub { font-size:clamp(16px,2.5vw,20px); color:#9CA3AF; max-width:620px; margin:0 auto 40px; line-height:1.6; }
+  .hero-cta-group { display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .btn-primary { display:inline-block; background:linear-gradient(135deg,var(--gold),#A07820); color:var(--dark); font-size:18px; font-weight:800; padding:18px 48px; border-radius:100px; text-decoration:none; transition:all .2s; box-shadow:0 4px 24px rgba(201,168,76,.35); letter-spacing:-.01em; }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(201,168,76,.5); }
+  .btn-price { font-size:13px; color:#6B7280; }
+  .btn-price strong { color:var(--gold); font-size:16px; }
+  .hero-trust { display:flex; align-items:center; justify-content:center; gap:24px; margin-top:48px; flex-wrap:wrap; }
+  .trust-item { display:flex; align-items:center; gap:8px; font-size:13px; color:#9CA3AF; }
+
+  .section-label { font-size:11px; font-weight:700; letter-spacing:.25em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
+  .section-title { font-size:clamp(26px,4vw,42px); font-weight:800; letter-spacing:-.02em; margin-bottom:16px; line-height:1.2; }
+  .section-sub { font-size:17px; color:var(--muted); max-width:580px; margin:0 auto 48px; }
+
+  /* Pain */
+  .pain { background:var(--gray); padding:72px 24px; text-align:center; }
+  .pain-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; max-width:900px; margin:0 auto; }
+  .pain-card { background:#fff; border:1px solid #E5E7EB; border-radius:12px; padding:24px; text-align:left; }
+  .pain-card .emoji { font-size:28px; margin-bottom:12px; display:block; }
+  .pain-card h3 { font-size:16px; font-weight:700; margin-bottom:8px; color:#DC2626; }
+  .pain-card p { font-size:14px; color:var(--muted); line-height:1.6; }
+
+  /* Features */
+  .features { padding:80px 24px; max-width:1100px; margin:0 auto; }
+  .features-header { text-align:center; margin-bottom:56px; }
+  .sheets-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+  .sheet-card { border:1px solid #E5E7EB; border-radius:14px; padding:24px; transition:all .2s; position:relative; overflow:hidden; }
+  .sheet-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; border-radius:14px 14px 0 0; }
+  .sheet-card.violet::before{background:var(--violet);} .sheet-card.sky::before{background:var(--sky);}
+  .sheet-card.emerald::before{background:var(--emerald);} .sheet-card.amber::before{background:var(--amber);}
+  .sheet-card.gold::before{background:var(--gold);}
+  .sheet-card:hover { box-shadow:0 8px 32px rgba(0,0,0,.08); transform:translateY(-2px); }
+  .sheet-tag { font-size:10px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; padding:3px 10px; border-radius:100px; display:inline-block; margin-bottom:12px; }
+  .sheet-tag.violet{background:rgba(124,58,237,.1);color:var(--violet);}
+  .sheet-tag.sky{background:rgba(2,132,199,.1);color:var(--sky);}
+  .sheet-tag.emerald{background:rgba(5,150,105,.1);color:var(--emerald);}
+  .sheet-tag.amber{background:rgba(234,88,12,.1);color:var(--amber);}
+  .sheet-tag.gold{background:rgba(201,168,76,.12);color:#A07820;}
+  .sheet-card h3 { font-size:17px; font-weight:700; margin-bottom:8px; }
+  .sheet-card p  { font-size:14px; color:var(--muted); line-height:1.6; margin-bottom:14px; }
+  .sheet-bullets { list-style:none; }
+  .sheet-bullets li { font-size:13px; color:var(--text); padding:4px 0; display:flex; align-items:flex-start; gap:8px; }
+  .sheet-bullets li::before { content:'✓'; color:var(--emerald); font-weight:700; flex-shrink:0; }
+
+  /* Numbers */
+  .numbers { background:var(--dark); padding:56px 24px; }
+  .numbers-inner { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:32px; max-width:900px; margin:0 auto; text-align:center; }
+  .stat-num { font-size:44px; font-weight:900; color:var(--gold); letter-spacing:-.03em; line-height:1; }
+  .stat-label { font-size:13px; color:#9CA3AF; margin-top:6px; }
+
+  /* Testimonials */
+  .testimonials { background:var(--gray); padding:80px 24px; text-align:center; }
+  .testi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; max-width:1000px; margin:48px auto 0; }
+  .testi-card { background:#fff; border-radius:14px; padding:28px; text-align:left; border:1px solid #E5E7EB; }
+  .stars { color:#FBBF24; font-size:18px; margin-bottom:14px; }
+  .testi-text { font-size:15px; color:var(--text); line-height:1.7; margin-bottom:20px; font-style:italic; }
+  .testi-author { display:flex; align-items:center; gap:12px; }
+  .testi-avatar { width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; color:#fff; flex-shrink:0; }
+  .testi-name { font-weight:700; font-size:14px; }
+  .testi-role { font-size:12px; color:var(--muted); }
+
+  /* Pricing */
+  .pricing { padding:80px 24px; text-align:center; }
+  .price-card { max-width:540px; margin:48px auto 0; background:var(--dark); border-radius:20px; padding:48px 40px; position:relative; overflow:hidden; }
+  .price-card::after { content:''; position:absolute; top:0; left:0; right:0; bottom:0; border-radius:20px; border:1px solid rgba(201,168,76,.3); pointer-events:none; }
+  .price-badge { display:inline-block; background:var(--gold); color:var(--dark); font-size:11px; font-weight:800; letter-spacing:.15em; text-transform:uppercase; padding:5px 16px; border-radius:100px; margin-bottom:24px; }
+  .price-title { font-size:24px; font-weight:800; color:#fff; margin-bottom:8px; }
+  .price-sub { font-size:14px; color:#9CA3AF; margin-bottom:32px; }
+  .price-amount { font-size:72px; font-weight:900; color:var(--gold); letter-spacing:-.04em; line-height:1; }
+  .price-amount sup { font-size:32px; vertical-align:top; margin-top:14px; display:inline-block; }
+  .price-once { font-size:14px; color:#9CA3AF; margin-top:8px; margin-bottom:32px; }
+  .price-includes { text-align:left; margin-bottom:36px; }
+  .price-includes li { font-size:14px; color:#D1D5DB; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.06); display:flex; align-items:center; gap:10px; list-style:none; }
+  .price-includes li:last-child { border-bottom:none; }
+  .price-includes li span.check { color:var(--emerald); font-weight:700; }
+  .btn-buy { display:block; background:linear-gradient(135deg,var(--gold),#A07820); color:var(--dark); font-size:18px; font-weight:800; padding:18px 32px; border-radius:100px; text-decoration:none; text-align:center; transition:all .2s; box-shadow:0 4px 24px rgba(201,168,76,.3); margin-bottom:16px; }
+  .btn-buy:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(201,168,76,.5); }
+  .secure-note { font-size:12px; color:#6B7280; display:flex; align-items:center; justify-content:center; gap:6px; }
+
+  /* Guarantee */
+  .guarantee { background:var(--gray); padding:60px 24px; }
+  .guarantee-inner { max-width:720px; margin:0 auto; display:flex; align-items:center; gap:36px; flex-wrap:wrap; text-align:left; }
+  .guarantee-badge { width:120px; height:120px; border-radius:50%; background:var(--dark); border:3px solid var(--gold); display:flex; flex-direction:column; align-items:center; justify-content:center; flex-shrink:0; text-align:center; }
+  .guarantee-badge .days { font-size:36px; font-weight:900; color:var(--gold); line-height:1; }
+  .guarantee-badge .day-label { font-size:11px; color:#9CA3AF; margin-top:2px; }
+  .guarantee-text h3 { font-size:22px; font-weight:800; margin-bottom:10px; }
+  .guarantee-text p { font-size:15px; color:var(--muted); line-height:1.7; }
+  .refund-notice { font-size:12px; color:#9CA3AF; margin-top:10px; font-style:italic; }
+
+  /* FAQ */
+  .faq { padding:80px 24px; max-width:740px; margin:0 auto; }
+  .faq-title { text-align:center; margin-bottom:48px; }
+  .faq-item { border-bottom:1px solid #E5E7EB; padding:20px 0; }
+  .faq-q { font-size:16px; font-weight:700; color:var(--text); display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .faq-a { font-size:15px; color:var(--muted); line-height:1.7; margin-top:12px; }
+
+  footer { background:var(--dark); padding:48px 24px 32px; text-align:center; }
+  .footer-links { display:flex; justify-content:center; gap:24px; flex-wrap:wrap; margin-bottom:24px; }
+  .footer-links a { font-size:13px; color:#9CA3AF; text-decoration:none; }
+  .footer-links a:hover { color:var(--gold); }
+  .footer-legal { font-size:12px; color:#4B5563; max-width:700px; margin:0 auto; line-height:1.8; }
+  .earnings-disclaimer { background:#111827; border:1px solid rgba(255,255,255,.08); border-radius:8px; padding:20px 24px; margin:24px auto 0; max-width:760px; font-size:11px; color:#6B7280; text-align:left; line-height:1.8; }
+  .earnings-disclaimer strong { color:#9CA3AF; }
+
+  @media(max-width:600px){
+    .hero{padding:56px 20px 64px;}
+    .btn-primary{font-size:16px;padding:16px 32px;}
+    .price-card{padding:36px 24px;}
+    .price-amount{font-size:56px;}
+    .guarantee-inner{justify-content:center;text-align:center;}
+    .nav-cta{font-size:12px;padding:8px 16px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="ds-badge-top">
+  🔒 Secure checkout powered by <a href="https://www.digistore24.com" target="_blank" rel="noopener">Digistore24</a> — Your trusted payment partner. All transactions are SSL-encrypted.
+</div>
+
+<nav>
+  <a href="#" class="logo">
+    <svg class="logo-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="n1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#A78BFA"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient>
+        <linearGradient id="n2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0284C7"/></linearGradient>
+        <linearGradient id="n3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34D399"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+        <linearGradient id="n4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB923C"/><stop offset="100%" stop-color="#EA580C"/></linearGradient>
+        <linearGradient id="nbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E1B2E"/><stop offset="100%" stop-color="#12101F"/></linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="13" fill="url(#nbg)"/>
+      <rect x="8" y="8" width="22" height="22" rx="4" fill="url(#n1)"/>
+      <rect x="34" y="8" width="22" height="22" rx="4" fill="url(#n2)"/>
+      <rect x="8" y="34" width="22" height="22" rx="4" fill="url(#n3)"/>
+      <rect x="34" y="34" width="22" height="22" rx="4" fill="url(#n4)"/>
+      <rect x="29" y="5" width="6" height="54" rx="3" fill="#0E0E14"/>
+      <rect x="5" y="29" width="54" height="6" rx="3" fill="#0E0E14"/>
+      <circle cx="32" cy="32" r="4.5" fill="#0E0E14"/>
+    </svg>
+    <span class="logo-text">Temp<span>lix</span></span>
+  </a>
+  <a href="https://www.checkout-ds24.com/product/794645" class="nav-cta">Get Instant Access →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">⚡ New for 2025 — Excel 365 Compatible</div>
+  <h1>Your Small Business Finances — <span>Finally Under Control</span></h1>
+  <p class="hero-sub">Income. Expenses. Invoices. Cash Flow. P&L. Tax Estimates. All automated in one powerful, macro-free Excel workbook. Built for every small business owner.</p>
+  <div class="hero-cta-group">
+    <a href="https://www.checkout-ds24.com/product/794645" class="btn-primary">Yes! Get Instant Access Now →</a>
+    <span class="btn-price">One-time payment of <strong>$299</strong> · Instant download · No subscription</span>
+  </div>
+  <div class="hero-trust">
+    <span class="trust-item">🔒 SSL Secure Checkout</span>
+    <span class="trust-item">✅ 60-Day Money-Back Guarantee</span>
+    <span class="trust-item">⚡ Instant Digital Delivery</span>
+    <span class="trust-item">🧾 Works in Excel 365</span>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section class="pain">
+  <p class="section-label">Sound familiar?</p>
+  <h2 class="section-title">Most small business owners are flying blind with their finances</h2>
+  <p class="section-sub">Not because they're bad at business — but because they have no system.</p>
+  <div class="pain-grid">
+    <div class="pain-card"><span class="emoji">😰</span><h3>No idea if you're profitable</h3><p>You're making sales but can't tell if you're actually making money after expenses, taxes and overheads.</p></div>
+    <div class="pain-card"><span class="emoji">📊</span><h3>Cash flow surprises</h3><p>Invoices go unpaid, bills pile up, and you're constantly surprised by your bank balance at month end.</p></div>
+    <div class="pain-card"><span class="emoji">🧾</span><h3>Invoice chaos</h3><p>Clients pay late, some don't pay at all, and you have no system to track who owes what — right now.</p></div>
+    <div class="pain-card"><span class="emoji">💸</span><h3>Tax season stress</h3><p>Every year you scramble to find receipts, estimate deductions, and guess what you owe. It doesn't have to be this way.</p></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="features-header">
+    <p class="section-label">What's inside</p>
+    <h2 class="section-title">15 Power Sheets. One Complete Financial OS.</h2>
+    <p class="section-sub">Everything a small business needs to track, manage and understand their finances — connected and formula-driven.</p>
+  </div>
+  <div class="sheets-grid">
+    <div class="sheet-card violet">
+      <span class="sheet-tag violet">Income</span>
+      <h3>Income Ledger</h3>
+      <p>Record every revenue transaction. Tax and net amount calculate automatically from your Settings tax rate.</p>
+      <ul class="sheet-bullets">
+        <li>Client, category & payment method tracking</li>
+        <li>Auto tax calculation per transaction</li>
+        <li>Feeds Dashboard & P&L automatically</li>
+      </ul>
+    </div>
+    <div class="sheet-card amber">
+      <span class="sheet-tag amber">Expenses</span>
+      <h3>Expense Ledger</h3>
+      <p>Log every business expense with tax-deductible and reimbursable flags. Auto-feeds your Budget and P&L.</p>
+      <ul class="sheet-bullets">
+        <li>9 expense categories with dropdown</li>
+        <li>Tax-deductible flag for year-end</li>
+        <li>Auto Budget vs Actual comparison</li>
+      </ul>
+    </div>
+    <div class="sheet-card sky">
+      <span class="sheet-tag sky">Invoices</span>
+      <h3>Invoice Tracker</h3>
+      <p>Track every invoice from sent to paid. Balance due and days past due calculate automatically.</p>
+      <ul class="sheet-bullets">
+        <li>Auto balance due = Total − Paid</li>
+        <li>Days past due from TODAY()</li>
+        <li>Status: Draft, Sent, Paid, Overdue</li>
+      </ul>
+    </div>
+    <div class="sheet-card emerald">
+      <span class="sheet-tag emerald">Dashboard</span>
+      <h3>Financial Dashboard</h3>
+      <p>10 live KPI tiles: total income, expenses, net profit, margin, cash balance, receivables and more.</p>
+      <ul class="sheet-bullets">
+        <li>Live KPIs update as you enter data</li>
+        <li>Monthly income vs expenses table</li>
+        <li>Open receivables summary</li>
+      </ul>
+    </div>
+    <div class="sheet-card gold">
+      <span class="sheet-tag gold">Budget</span>
+      <h3>Annual Budget vs Actual</h3>
+      <p>Set monthly spend targets per category. Actual costs pull from Expenses automatically — variance calculated.</p>
+      <ul class="sheet-bullets">
+        <li>12-month budget grid per category</li>
+        <li>Actual YTD pulls automatically</li>
+        <li>Annual budget & variance totals</li>
+      </ul>
+    </div>
+    <div class="sheet-card violet">
+      <span class="sheet-tag violet">Cash Flow</span>
+      <h3>Cash Flow Statement</h3>
+      <p>See your monthly cash in, cash out, net cash and running closing balance for the full year.</p>
+      <ul class="sheet-bullets">
+        <li>Auto monthly cash in & out from ledgers</li>
+        <li>Opening balance entry cell</li>
+        <li>Rolling closing balance each month</li>
+      </ul>
+    </div>
+    <div class="sheet-card sky">
+      <span class="sheet-tag sky">P&L</span>
+      <h3>Profit & Loss Statement</h3>
+      <p>Full year P&L — revenue, COGS, gross profit, operating expenses, net profit and margin. All auto-calculated.</p>
+      <ul class="sheet-bullets">
+        <li>Revenue, COGS & gross margin</li>
+        <li>Expense breakdown by category</li>
+        <li>Net profit & profit margin %</li>
+      </ul>
+    </div>
+    <div class="sheet-card emerald">
+      <span class="sheet-tag emerald">Clients</span>
+      <h3>Client Register</h3>
+      <p>One row per client. Total invoiced, total paid and balance due pull from Invoices automatically.</p>
+      <ul class="sheet-bullets">
+        <li>Contact details & client type</li>
+        <li>Auto total invoiced & balance due</li>
+        <li>See your most valuable clients</li>
+      </ul>
+    </div>
+    <div class="sheet-card amber">
+      <span class="sheet-tag amber">Payroll</span>
+      <h3>Payroll Tracker</h3>
+      <p>Track employee and contractor pay periods. Gross pay with overtime calculated automatically.</p>
+      <ul class="sheet-bullets">
+        <li>Regular + OT hours with multiplier</li>
+        <li>Gross pay auto-calculated</li>
+        <li>Deductions & net pay columns</li>
+      </ul>
+    </div>
+    <div class="sheet-card gold">
+      <span class="sheet-tag gold">Tax</span>
+      <h3>Tax Estimation Worksheet</h3>
+      <p>Estimate your quarterly self-employment, federal and state tax obligations from your actual income data.</p>
+      <ul class="sheet-bullets">
+        <li>Pulls net taxable income automatically</li>
+        <li>Editable tax rate inputs</li>
+        <li>Quarterly payment estimate</li>
+      </ul>
+    </div>
+    <div class="sheet-card violet">
+      <span class="sheet-tag violet">KPIs</span>
+      <h3>KPI Tracker</h3>
+      <p>Monitor 10 key business metrics monthly — revenue, profit, new clients, conversions and more.</p>
+      <ul class="sheet-bullets">
+        <li>Auto KPIs from Income & Expense sheets</li>
+        <li>Manual KPI input for sales & marketing</li>
+        <li>6-month rolling view</li>
+      </ul>
+    </div>
+    <div class="sheet-card sky">
+      <span class="sheet-tag sky">Reports</span>
+      <h3>Report Center + Settings</h3>
+      <p>Pre-built report index with filter instructions. Settings sheet drives all rates, dates and dropdowns.</p>
+      <ul class="sheet-bullets">
+        <li>10 pre-built report summaries</li>
+        <li>Settings drive all formulas</li>
+        <li>User Guide built in</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="numbers">
+  <div class="numbers-inner">
+    <div><div class="stat-num">15</div><div class="stat-label">Connected Sheets</div></div>
+    <div><div class="stat-num">2,209</div><div class="stat-label">Working Formulas</div></div>
+    <div><div class="stat-num">$0</div><div class="stat-label">Monthly Subscription</div></div>
+    <div><div class="stat-num">60</div><div class="stat-label">Day Guarantee</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <p class="section-label">What business owners are saying</p>
+  <h2 class="section-title">Real Results From Real Business Owners</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"I finally know exactly how profitable my business is every single month. The P&L sheet alone is worth 10x the price."</p>
+      <div class="testi-author"><div class="testi-avatar" style="background:#7C3AED;">L</div><div><div class="testi-name">Lisa M.</div><div class="testi-role">Boutique Owner, New York</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"The invoice tracker caught three overdue clients I'd completely forgotten about. Recovered over $4,200 in the first month."</p>
+      <div class="testi-author"><div class="testi-avatar" style="background:#0284C7;">T</div><div><div class="testi-name">Tom R.</div><div class="testi-role">Freelance Consultant, London</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Tax season used to be a nightmare. Now I just open the tax estimation sheet and I already know what I owe. Game changer."</p>
+      <div class="testi-author"><div class="testi-avatar" style="background:#059669;">P</div><div><div class="testi-name">Priya S.</div><div class="testi-role">Marketing Agency, Toronto</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+  <p class="section-label">Simple, one-time pricing</p>
+  <h2 class="section-title">Get Everything — Pay Once, Own It Forever</h2>
+  <p class="section-sub">No monthly fees. No upsells. No hidden charges. Just a complete financial system that pays for itself.</p>
+  <div class="price-card">
+    <span class="price-badge">Most Complete Financial Excel Template for Small Businesses</span>
+    <div class="price-title">Small Business Financial Control OS</div>
+    <div class="price-sub">Complete Financial Management System</div>
+    <div class="price-amount"><sup>$</sup>299</div>
+    <div class="price-once">One-time payment · Instant digital delivery</div>
+    <ul class="price-includes">
+      <li><span class="check">✓</span> 15-sheet connected Excel workbook</li>
+      <li><span class="check">✓</span> Income & Expense Ledgers (200 rows each)</li>
+      <li><span class="check">✓</span> Invoice Tracker with auto aging</li>
+      <li><span class="check">✓</span> Financial Dashboard (10 live KPIs)</li>
+      <li><span class="check">✓</span> Annual Budget vs Actual</li>
+      <li><span class="check">✓</span> Cash Flow Statement (12-month)</li>
+      <li><span class="check">✓</span> Full Profit & Loss Statement</li>
+      <li><span class="check">✓</span> Tax Estimation Worksheet</li>
+      <li><span class="check">✓</span> Client Register & Payroll Tracker</li>
+      <li><span class="check">✓</span> KPI Tracker & Report Center</li>
+      <li><span class="check">✓</span> Built-in User Guide & Settings</li>
+      <li><span class="check">✓</span> Works in Excel 365 Desktop</li>
+    </ul>
+    <a href="https://www.checkout-ds24.com/product/794645" class="btn-buy">🔒 Get Instant Access — $299</a>
+    <div class="secure-note">🔒 Secure checkout via Digistore24 &nbsp;|&nbsp; SSL Encrypted &nbsp;|&nbsp; Instant download</div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee" id="guarantee">
+  <div class="guarantee-inner">
+    <div class="guarantee-badge"><div class="days">60</div><div class="day-label">DAY</div><div class="day-label" style="font-weight:700;color:var(--gold);font-size:10px;">GUARANTEE</div></div>
+    <div class="guarantee-text">
+      <h3>60-Day Money-Back Guarantee</h3>
+      <p>Try Small Business Financial Control OS for a full 60 days. If you're not completely satisfied — for any reason — simply contact us at <strong>momdasif7@gmail.com</strong> and we'll refund your full purchase price, no questions asked.</p>
+      <p class="refund-notice">Refund requests are processed within 5–7 business days through Digistore24. The 60-day refund period begins from the date of purchase.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-title"><p class="section-label">Questions?</p><h2 class="section-title">Frequently Asked Questions</h2></div>
+  <div class="faq-item"><div class="faq-q">What version of Excel do I need? <span>+</span></div><div class="faq-a">Designed for Microsoft Excel 365 desktop. Most features work in Excel 2019/2021. Not compatible with Google Sheets.</div></div>
+  <div class="faq-item"><div class="faq-q">Does it require macros or add-ins? <span>+</span></div><div class="faq-a">No. 100% macro-free. No VBA, no add-ins. Just open and use.</div></div>
+  <div class="faq-item"><div class="faq-q">Is this suitable for my type of business? <span>+</span></div><div class="faq-a">Yes — designed for any small business: freelancers, retail, services, consulting, e-commerce, agencies and more. If you earn income and have expenses, this works for you.</div></div>
+  <div class="faq-item"><div class="faq-q">How is the file delivered after purchase? <span>+</span></div><div class="faq-a">You receive an instant download link via email from Digistore24 immediately after payment is confirmed.</div></div>
+  <div class="faq-item"><div class="faq-q">What is your refund policy? <span>+</span></div><div class="faq-a">Full 60-day money-back guarantee. Contact momdasif7@gmail.com within 60 days for a complete refund. No questions asked.</div></div>
+</section>
+
+<!-- FINAL CTA -->
+<section style="background:var(--dark);padding:72px 24px;text-align:center;">
+  <h2 style="font-size:clamp(28px,4vw,44px);font-weight:900;color:#fff;margin-bottom:16px;letter-spacing:-.02em;">Know Your Numbers. Run Your Business.</h2>
+  <p style="font-size:17px;color:#9CA3AF;max-width:520px;margin:0 auto 36px;">Join small business owners who finally have clarity on every dollar in and out of their business.</p>
+  <a href="https://www.checkout-ds24.com/product/794645" class="btn-primary" style="font-size:18px;padding:20px 56px;">Get Instant Access for $299 →</a>
+  <p style="font-size:13px;color:#4B5563;margin-top:20px;">60-Day Money-Back Guarantee &nbsp;|&nbsp; Secure Checkout via Digistore24 &nbsp;|&nbsp; Instant Digital Delivery</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="margin-bottom:20px;"><span style="font-size:18px;font-weight:800;color:#fff;">Temp<span style="color:var(--gold);">lix</span></span></div>
+  <div class="footer-links">
+    <a href="#guarantee">Refund Policy</a>
+    <a href="mailto:momdasif7@gmail.com">Support</a>
+    <a href="https://www.digistore24.com/info/terms/2/?lang=en" target="_blank" rel="noopener">Terms of Sale</a>
+    <a href="https://www.digistore24.com/en/page/privacy" target="_blank" rel="noopener">Privacy Policy</a>
+    <a href="/imprint.html">Imprint / Legal Notice</a>
+  </div>
+  <div class="footer-legal">
+    © 2025 Templix. All rights reserved.<br>
+    Mohammed Asif &nbsp;|&nbsp; No. 1 Karunanidhi Street, Chennai, Tamil Nadu 600015, India<br>
+    Contact: <a href="mailto:momdasif7@gmail.com" style="color:var(--gold);">momdasif7@gmail.com</a> &nbsp;|&nbsp; <a href="tel:+918072853872" style="color:var(--gold);">+91 80728 53872</a><br>
+    Payments and order processing are handled by <a href="https://www.digistore24.com" target="_blank" rel="noopener" style="color:var(--gold);">Digistore24</a>, our authorized payment processor.
+  </div>
+  <div class="earnings-disclaimer">
+    <strong>Earnings Disclaimer:</strong> This product is a financial management tool for small businesses. Results vary based on individual usage and application. Templix makes no income or profit guarantees. This product is not financial, legal, accounting or tax software — it is a management aid only. Always consult a qualified professional for tax, legal and accounting advice.
+  </div>
+</footer>
+
+</body>
+</html>
